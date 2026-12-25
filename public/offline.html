@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14284b">
+  <title>۳پایه | 3PAYE</title>
+  <style>
+    body{min-height:100vh;min-height:100dvh;margin:0;display:grid;place-items:center;text-align:center;background:#f5f7fb;color:#14284b;font:15px/1.9 system-ui,Tahoma,sans-serif}
+    main{max-width:24rem;padding:2rem}img{border-radius:24%;box-shadow:0 8px 25px #14284b17}h1{font-size:1.3rem;margin:1rem 0 .5rem}p{color:#53627a;margin:0 0 1.5rem}button{border:0;padding:.6rem 2rem;font:inherit;font-weight:600;cursor:pointer;background:#14284b;color:#fff;border-radius:10px}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icons/app-192.png" height="84" width="84" alt="3PAYE">
+    <h1>اتصال اینترنت برقرار نیست</h1>
+    <p>برای مشاهده املاک و دسترسی به حساب کاربری، اتصال اینترنت را بررسی کنید.</p>
+    <button type="button" onclick="location.reload()">تلاش دوباره</button>
+  </main>
+  <script>
+    window.addEventListener('online', () => location.reload());
+    try {
+      if (localStorage.getItem('3paye-lang') === 'en') {
+        document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
+        document.querySelector('h1').textContent = 'You’re offline';
+        document.querySelector('p').textContent = 'Reconnect to the internet to browse properties and access your account.';
+        document.querySelector('button').textContent = 'Try again';
+      }
+    } catch {}
+  </script>
+</body>
+</html>

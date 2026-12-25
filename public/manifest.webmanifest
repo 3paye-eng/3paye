@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "۳پایه | مهندسی و املاک تبریز",
+  "short_name": "۳پایه",
+  "description": "جستجوی ملک، ثبت و پیگیری درخواست‌ها و دسترسی به پنل مشاوران و مدیریت ۳پایه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#101f39",
+  "icons": [
+    { "src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

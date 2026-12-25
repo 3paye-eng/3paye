@@ -1,0 +1,196 @@
+import { districts, regions } from './tabriz-areas'
+
+// Demo content for local development without Supabase credentials.
+// When the real environment variables are present, the dev API serves the
+// live database instead and this file is never used.
+
+export const demoCatalog = {
+  office: { email: 'SehPaye@gmail.com', domain: '3paye.ir', city: { fa: 'تبریز', en: 'Tabriz' } },
+  channel_links: { bale: 'https://ble.ir/3paye', telegram: 'https://t.me/3paye' },
+  regions,
+  districts,
+  deals: [
+    { id: 'buy', fa: 'فروش', en: 'Sale', popular: true },
+    { id: 'rent', fa: 'رهن و اجاره', en: 'Rent', popular: true },
+    { id: 'presale', fa: 'پیش‌فروش', en: 'Presale' },
+  ],
+  kinds: [
+    { id: 'apartment', fa: 'آپارتمان', en: 'Apartment', popular: true },
+    { id: 'villa', fa: 'ویلا', en: 'Villa', popular: true },
+    { id: 'office', fa: 'دفتر', en: 'Office' },
+    { id: 'shop', fa: 'مغازه', en: 'Shop' },
+    { id: 'land', fa: 'زمین', en: 'Land' },
+  ],
+  features: [
+    { id: 'elevator', fa: 'آسانسور', en: 'Elevator', popular: true },
+    { id: 'parking', fa: 'پارکینگ', en: 'Parking', popular: true },
+    { id: 'storage', fa: 'انباری', en: 'Storage' },
+    { id: 'balcony', fa: 'بالکن', en: 'Balcony' },
+    { id: 'pool', fa: 'استخر', en: 'Pool' },
+    { id: 'garden', fa: 'حیاط', en: 'Garden' },
+    { id: 'renovation', fa: 'بازسازی‌شده', en: 'Renovated' },
+    { id: 'furnished', fa: 'مبله', en: 'Furnished' },
+    { id: 'security', fa: 'نگهبانی', en: 'Security' },
+  ],
+  reasons: [
+    { id: 'property', fa: 'درخواست ملک', en: 'Property request', popular: true },
+    { id: 'sale', fa: 'فروش ملک', en: 'Sell a property', popular: true },
+    { id: 'estate', fa: 'معامله ملک', en: 'Property deal' },
+    { id: 'visit', fa: 'بازدید', en: 'Visit' },
+    { id: 'advice', fa: 'مشاوره', en: 'Advice' },
+    { id: 'engineering', fa: 'خدمات مهندسی', en: 'Engineering' },
+    { id: 'appraisal', fa: 'کارشناسی رسمی', en: 'Appraisal' },
+    { id: 'contract', fa: 'مشاوره قرارداد', en: 'Contract review' },
+  ],
+  stages: [
+    { id: 'new', fa: 'تازه', en: 'New' },
+    { id: 'qualified', fa: 'احراز شده', en: 'Qualified' },
+    { id: 'contacted', fa: 'تماس گرفته شده', en: 'Contacted' },
+    { id: 'visiting', fa: 'در حال بازدید', en: 'Visiting' },
+    { id: 'negotiating', fa: 'در حال مذاکره', en: 'Negotiating' },
+    { id: 'won', fa: 'معامله موفق', en: 'Won' },
+    { id: 'closed', fa: 'بسته شده', en: 'Closed' },
+  ],
+  channels: [
+    { id: 'web', fa: 'وب‌سایت', en: 'Website' },
+    { id: 'assistant', fa: 'دستیار هوشمند', en: 'Assistant' },
+    { id: 'phone', fa: 'تماس تلفنی', en: 'Phone', popular: true },
+    { id: 'telegram', fa: 'تلگرام', en: 'Telegram' },
+    { id: 'bale', fa: 'بله', en: 'Bale' },
+    { id: 'instagram', fa: 'اینستاگرام', en: 'Instagram' },
+    { id: 'referral', fa: 'معرفی آشنایان', en: 'Referral' },
+    { id: 'visit', fa: 'مراجعه حضوری', en: 'Walk-in' },
+  ],
+  buyer_options: {
+    purposes: [
+      { id: 'live', fa: 'سکونت', en: 'Living', popular: true },
+      { id: 'invest', fa: 'سرمایه‌گذاری', en: 'Investment', popular: true },
+      { id: 'business', fa: 'کسب‌وکار', en: 'Business' },
+    ],
+    financing: [
+      { id: 'cash', fa: 'نقد', en: 'Cash', popular: true },
+      { id: 'mortgage', fa: 'وام', en: 'Mortgage' },
+      { id: 'mix', fa: 'ترکیبی', en: 'Mixed' },
+    ],
+    timings: [
+      { id: 'now', fa: 'فوری', en: 'Immediate', popular: true },
+      { id: 'three', fa: 'تا سه ماه آینده', en: 'Within 3 months' },
+      { id: 'six', fa: 'تا شش ماه آینده', en: 'Within 6 months' },
+      { id: 'flexible', fa: 'انعطاف‌پذیر', en: 'Flexible' },
+    ],
+  },
+  people: [
+    {
+      id: 'zeynali', fa: 'یوسف زینالی', en: 'Yousef Zeynali',
+      title: { fa: 'مهندس پایه یک عمران و مدیر قرارداد فروش ملک', en: 'Grade 1 civil engineer and property sales contract manager' },
+      bio: { fa: 'دارای پروانه پیمانکاری، نظارت و اجرا از نظام مهندسی ساختمان و کارآموز کارشناسی رسمی دادگستری در رشته راه و ساختمان.', en: 'Licensed by the Construction Engineering Organization in contracting, supervision and construction, and a trainee court expert in roads and buildings.' },
+      phone: '+989147857767', photo: '/images/zeynali.webp',
+    },
+    {
+      id: 'najafi', fa: 'رامین نجفی', en: 'Ramin Najafi',
+      title: { fa: 'مهندس شهرساز و مشاور فروش املاک', en: 'Urban planning engineer and property sales consultant' },
+      bio: { fa: 'دارای پروانه پایه دو طراحی، نظارت و اجرا از نظام مهندسی ساختمان، مشاور خرید و فروش املاک و همراه شما در بازدید و انتخاب ملک.', en: 'Holds a Grade 2 license from the Construction Engineering Organization in design, supervision and construction. Advises on buying and selling property and assists with viewings and property selection.' },
+      phone: '+989147818870', photo: '/images/najafi.webp',
+    },
+  ],
+  services: [
+    {
+      id: 'engineering', fa: 'مهندسی و پیمانکاری', en: 'Engineering & contracting',
+      caption: { fa: 'طراحی، نظارت، اجرا و مدیریت پیمان', en: 'Design, supervision and delivery of building projects' },
+      text: { fa: 'در انتخاب خدمات پروژه، طراحی، نظارت، اجرا، مدیریت پیمان یا بازسازی را مشخص کنید تا دربارهٔ دامنه کار، هزینه و زمان‌بندی گفت‌وگو کنیم.', en: 'From idea to build: the 3PAYE engineering team covers design, calculations, site supervision and renovation with a clear plan and controlled cost.' },
+      items: [
+        { fa: 'طراحی معماری و اجرایی', en: 'Architectural and execution design' },
+        { fa: 'نظارت بر اجرای ساختمان', en: 'Construction supervision' },
+        { fa: 'اجرا و مدیریت پیمان', en: 'Construction and contract management' },
+        { fa: 'بازسازی و نوسازی', en: 'Renovation and retrofit' },
+        { fa: 'برآورد هزینه و زمان‌بندی', en: 'Cost estimation and scheduling' },
+      ],
+    },
+    {
+      id: 'appraisal', fa: 'کارشناسی و حقوقی', en: 'Assessment & contracts',
+      caption: { fa: 'بررسی فنی ملک و مشاوره قراردادها', en: 'Technical property appraisal and expert contract review' },
+      text: { fa: 'پیش از هر معامله، ملک را از نظر فنی و قیمت ارزیابی می‌کنیم و بندهای قرارداد را با دقت بررسی می‌کنیم تا ریسک‌ها پیش از امضا دیده شوند.', en: 'Before any deal we appraise the property technically and review every contract clause, so risks are visible before you sign.' },
+      items: [
+        { fa: 'بازدید فنی و گزارش وضعیت', en: 'Site visit and condition report' },
+        { fa: 'ارزیابی قیمت منصفانه', en: 'Fair price appraisal' },
+        { fa: 'بررسی قرارداد و اسناد', en: 'Contract and document review' },
+        { fa: 'چک‌لیست پیش از معامله', en: 'Pre-deal checklist' },
+      ],
+    },
+    {
+      id: 'estate', fa: 'خرید و فروش ملک', en: 'Buy, sell & rent',
+      caption: { fa: 'مشاوره خرید، فروش، رهن و اجاره', en: 'Specialist property brokerage in Tabriz' },
+      text: { fa: 'ملک مناسب را با شناخت محله‌های تبریز و داده‌های روز بازار پیدا می‌کنیم؛ از معرفی گزینه‌ها تا بازدید، مذاکره و انتقال سند کنار شما هستیم.', en: 'We find the right property using neighbourhood knowledge and live market data — shortlists, visits, negotiation and transfer, handled end to end.' },
+      items: [
+        { fa: 'جستجوی اختصاصی ملک', en: 'Tailored property search' },
+        { fa: 'هماهنگی بازدید', en: 'Organised viewings' },
+        { fa: 'مذاکره و تنظیم مبایعه‌نامه', en: 'Negotiation and sale agreements' },
+        { fa: 'رهن و اجاره امن', en: 'Secure deposits and rentals' },
+      ],
+    },
+  ],
+  service_paths: [
+    { id: 'design', section: 'engineering', fa: 'طراحی و نقشه‌کشی', en: 'Design & drafting', summary: { fa: 'نقشه معماری و اجرایی متناسب با نیاز و بودجه شما.', en: 'Architectural and execution drawings matched to your needs and budget.' }, checks: [{"fa": "کاربری، متراژ و تعداد طبقات پروژه چیست؟", "en": "What are the project use, area and floor count?"}, {"fa": "به چه نقشه‌ها و مدارکی نیاز است؟", "en": "Which drawings and documents are needed?"}, {"fa": "هزینه، زمان تحویل و تعداد اصلاحات طرح چقدر است؟", "en": "What are the cost, delivery date and revision allowance?"}] },
+    { id: 'supervision', section: 'engineering', fa: 'نظارت بر اجرا', en: 'Construction supervision', summary: { fa: 'نظارت مستمر بر کیفیت اجرا، هزینه و پیشرفت پروژه.', en: 'Ongoing oversight of quality, cost and progress.' }, checks: [{"fa": "پروژه در چه مرحله‌ای است و چه بازدیدهایی لازم دارد؟", "en": "What stage is the project at and which inspections are needed?"}, {"fa": "گزارش پیشرفت و مغایرت‌ها چطور ثبت می‌شوند؟", "en": "How are progress and deviations documented?"}, {"fa": "مسئولیت ناظر و پیمانکار چگونه تفکیک می‌شود؟", "en": "How are supervisor and contractor responsibilities divided?"}] },
+    { id: 'construction', section: 'engineering', fa: 'اجرای پروژه', en: 'Construction', summary: { fa: 'اجرای ساختمان را بر اساس نقشه‌ها، وضعیت فعلی و برنامهٔ کار بررسی کنید.', en: 'Review construction based on the drawings, current stage and work schedule.' }, checks: [{"fa": "دامنهٔ اجرا و کارهای باقی‌مانده چیست؟", "en": "What is the construction scope and what remains?"}, {"fa": "مصالح را چه کسی تهیه می‌کند و کیفیت چگونه کنترل می‌شود؟", "en": "Who supplies materials and how is quality checked?"}, {"fa": "برآورد هزینه، زمان شروع و تحویل چقدر است؟", "en": "What are the estimated cost, start and delivery dates?"}] },
+    { id: 'management', section: 'engineering', fa: 'مدیریت پیمان', en: 'Contract management', summary: { fa: 'نحوهٔ انتخاب عوامل اجرایی، کنترل هزینه و گزارش پیشرفت را مشخص کنید.', en: 'Define contractor selection, cost controls and progress reporting.' }, checks: [{"fa": "حق‌الزحمه، خرید مصالح و تأیید هزینه‌ها چگونه تعیین می‌شوند؟", "en": "How are fees, material purchases and cost approvals determined?"}, {"fa": "گزارش هزینه و پیشرفت هر چند وقت تهیه می‌شود؟", "en": "How often are cost and progress reports issued?"}, {"fa": "تغییرات کار، پرداخت‌ها و مسئولیت‌ها چگونه ثبت می‌شوند؟", "en": "How are changes, payments and responsibilities recorded?"}] },
+    { id: 'renovation', section: 'engineering', fa: 'بازسازی', en: 'Renovation', summary: { fa: 'بازسازی اصولی با حفظ ارزش ملک و کنترل هزینه.', en: 'Principled renovation that protects value and controls cost.' }, checks: [{"fa": "کدام بخش‌ها نیاز به بازسازی دارند؟", "en": "Which parts need renovation?"}, {"fa": "آیا هنگام کار می‌توان در ملک سکونت داشت؟", "en": "Can the property remain occupied during the work?"}, {"fa": "هزینهٔ تقریبی و زمان‌بندی بازسازی چقدر است؟", "en": "What is the estimated renovation cost and timeline?"}] },
+    { id: 'buy', section: 'appraisal', fa: 'کارشناسی پیش از خرید', en: 'Pre-purchase appraisal', summary: { fa: 'بازدید فنی و ارزیابی قیمت پیش از امضای قرارداد.', en: 'Technical visit and price appraisal before you sign.' }, checks: [{"fa": "آیا ترک، نم یا نشتی قابل مشاهده است؟", "en": "Are there visible cracks, damp or leaks?"}, {"fa": "تأسیسات و مشاعات در چه وضعیتی هستند؟", "en": "What condition are the utilities and common areas in?"}, {"fa": "چه تعمیراتی لازم است و هزینهٔ تقریبی آن‌ها چقدر است؟", "en": "Which repairs are needed and what might they cost?"}, {"fa": "متراژ و ملحقات مشاهده‌شده با مدارک همخوانی دارند؟", "en": "Do the observed area and appurtenances match the documents?"}] },
+    { id: 'rent', section: 'appraisal', fa: 'کارشناسی اجاره', en: 'Rental appraisal', summary: { fa: 'بررسی وضعیت ملک و شرایط قرارداد اجاره.', en: 'Property condition and rental terms reviewed.' }, checks: [{"fa": "تأسیسات، گرمایش و سرمایش سالم‌اند؟", "en": "Are utilities, heating and cooling working?"}, {"fa": "تعمیرات لازم و مسئولیت پرداخت آن‌ها چگونه مشخص می‌شود؟", "en": "How will repairs and payment responsibility be recorded?"}, {"fa": "چه مواردی از وضعیت فعلی باید در صورت‌جلسه ثبت شود؟", "en": "Which existing conditions should be recorded?"}] },
+    { id: 'handover', section: 'appraisal', fa: 'تحویل ملک', en: 'Handover inspection', summary: { fa: 'بازدید تحویل و ثبت وضعیت برای شروع اجاره یا سکونت.', en: 'Handover visit with a recorded condition report.' }, checks: [{"fa": "وضعیت فعلی و ایرادهای ملک چگونه مستند می‌شوند؟", "en": "How will the current condition and defects be documented?"}, {"fa": "کلیدها، متعلقات و قرائت کنتورها ثبت شده‌اند؟", "en": "Have keys, included items and meter readings been recorded?"}, {"fa": "موعد رفع ایرادها و مسئول پیگیری مشخص است؟", "en": "Are repair deadlines and responsibilities clear?"}] },
+    { id: 'review', section: 'contract', fa: 'بررسی قرارداد', en: 'Contract review', summary: { fa: 'بررسی تخصصی بندها و اصلاح ریسک‌های حقوقی پیش از امضا.', en: 'Clause-by-clause review and risk fixes before signing.' }, checks: [{"fa": "هویت، مالکیت و اختیار امضا چگونه بررسی می‌شود؟", "en": "How will identity, ownership and signing authority be verified?"}, {"fa": "مبلغ، اقساط و موعد تحویل یا تنظیم سند روشن است؟", "en": "Are the price, instalments, handover and deed dates clear?"}, {"fa": "شرایط فسخ، تأخیر و خسارت چگونه نوشته شده‌اند؟", "en": "How are termination, delays and damages addressed?"}, {"fa": "بدهی‌ها، هزینه‌ها و تعهدات هر طرف مشخص‌اند؟", "en": "Are debts, costs and each party’s obligations clear?"}] },
+    { id: 'draft', section: 'contract', fa: 'تنظیم قرارداد', en: 'Contract drafting', summary: { fa: 'تنظیم قرارداد شفاف و امن متناسب با معامله شما.', en: 'A clear, secure contract tailored to your deal.' }, checks: [{"fa": "مشخصات ملک و ملحقات در قرارداد چگونه نوشته می‌شود؟", "en": "How will the property and included items be described?"}, {"fa": "توافق پرداخت، تحویل و تعهدات طرفین چگونه ثبت می‌شود؟", "en": "How will payment, handover and obligations be recorded?"}, {"fa": "چه مدارک یا پیوست‌هایی باید برای بررسی آماده شوند؟", "en": "What documents or attachments should be prepared?"}] },
+    { id: 'buy', section: 'estate', fa: 'خرید ملک', en: 'Buying', summary: { fa: 'پیدا کردن ملک مناسب با بودجه و سلیقه شما.', en: 'Finding a property that fits your budget and taste.' }, checks: [{"fa": "بودجه، محله‌ها و امکانات ضروری کدام‌اند؟", "en": "What are your budget, preferred areas and must-haves?"}, {"fa": "اولویت بازدید و زمان خرید چیست؟", "en": "What are your viewing priorities and purchase timeline?"}] },
+    { id: 'sale', section: 'estate', fa: 'فروش ملک', en: 'Selling', summary: { fa: 'ملک را برای قیمت‌گذاری، بازدید و مذاکره آماده کنید.', en: 'Prepare the property for pricing, viewings and negotiation.' }, checks: [{"fa": "قیمت پیشنهادی چگونه با نمونه‌های مشابه مقایسه می‌شود؟", "en": "How does the asking price compare with similar listings?"}, {"fa": "زمان بازدید، شرایط پرداخت و موعد تحویل چیست؟", "en": "What are the viewing times, payment terms and handover date?"}] },
+    { id: 'rent', section: 'estate', fa: 'رهن و اجاره', en: 'Renting', summary: { fa: 'گزینه‌های اجاره متناسب با ودیعه و اجاره ماهانه شما.', en: 'Rental options matched to your deposit and monthly rent.' }, checks: [{"fa": "سقف ودیعه و اجاره ماهانه چقدر است؟", "en": "What are your deposit and monthly rent limits?"}, {"fa": "محلهٔ دلخواه و زمان جابه‌جایی چیست؟", "en": "Where would you like to live and when do you need to move?"}] },
+    { id: 'presale', section: 'estate', fa: 'پیش‌فروش', en: 'Presale', summary: { fa: 'پروژه‌های معتبر پیش‌فروش با بررسی سند و پیشرفت کار.', en: 'Vetted presale projects with checked documents and progress.' }, checks: [{"fa": "چه مدارکی برای بررسی پروژه در دسترس است؟", "en": "Which project documents are available for review?"}, {"fa": "زمان تحویل و شرایط پرداخت چگونه تعیین شده‌اند؟", "en": "How are handover timing and payment terms defined?"}] },
+  ],
+  studio: {
+    formats: [
+      { id: 'post', fa: 'پست', en: 'Post', width: 1080, height: 1080 },
+      { id: 'story', fa: 'استوری', en: 'Story', width: 1080, height: 1920 },
+      { id: 'reel', fa: 'ریلز', en: 'Reel', width: 1080, height: 1920 },
+    ],
+    themes: [
+      { id: 'navy', fa: 'سرمه‌ای', en: 'Navy', surface: '#14284b', ink: '#f4f7fb', accent: '#d9a441' },
+      { id: 'ivory', fa: 'کرم', en: 'Ivory', surface: '#f3eee3', ink: '#22304d', accent: '#a4763b' },
+      { id: 'slate', fa: 'ذغالی', en: 'Slate', surface: '#2b2f36', ink: '#f2f3f5', accent: '#7fb3a6' },
+    ],
+  },
+  topics: [
+    { id: 'buy', fa: 'خرید ملک', en: 'Buying a home', examples: ['ملک می‌خوام', 'خونه می‌خوام', 'خرید آپارتمان', 'دنبال خونه‌ام', 'buy a home', 'apartment for sale'], reply: { fa: 'با کمال میل! بودجه، نوع ملک و محله مورد علاقه‌تان را بنویسید تا بهترین گزینه‌ها را پیدا کنم.', en: 'Happy to help! Tell me your budget, property type and preferred district and I will find the best matches.' }, action: 'browse', prompt: true },
+    { id: 'rent', fa: 'رهن و اجاره', en: 'Renting', examples: ['رهن', 'اجاره', 'خانه اجاره‌ای', 'rent', 'mortgage'], reply: { fa: 'برای اجاره، ودیعه و اجاره ماهانه مورد نظرتان را بگویید تا گزینه‌های مناسب را نشان دهم.', en: 'For rentals, share your deposit and monthly rent so I can show suitable options.' }, action: 'browse' },
+    { id: 'sell', fa: 'فروش ملک', en: 'Selling a property', examples: ['ملکم رو بفروشم', 'فروش خانه', 'می‌خوام بفروشم', 'sell my', 'sell property'], reply: { fa: 'برای فروش، مشخصات ملک را ثبت کنید تا کارشناس ما ارزیابی دقیق انجام دهد. فرم درخواست فروش برای شما باز شد.', en: 'To sell, register the property details and our specialist will appraise it. The sale request form is ready for you.' }, action: 'sale', prompt: true },
+    { id: 'engineering', fa: 'خدمات مهندسی', en: 'Engineering services', examples: ['مهندسی', 'پیمانکاری', 'نقشه', 'بازسازی', 'نظارت', 'engineering', 'renovation'], reply: { fa: 'خدمات مهندسی ۳پایه شامل طراحی، نظارت و بازسازی است. موضوع پروژه را بنویسید یا فرم خدمات را باز کنید.', en: '3PAYE engineering covers design, supervision and renovation. Describe your project or open the services form.' }, action: 'engineering' },
+    { id: 'appraisal', fa: 'کارشناسی ملک', en: 'Property appraisal', examples: ['کارشناسی', 'قیمت ملک', 'ارزیابی', 'قیمت خونه', 'appraisal', 'valuation'], reply: { fa: 'کارشناسی فنی و قیمتی ملک پیش از معامله انجام می‌شود. کد ملک یا آدرس را بفرستید تا هماهنگ شود.', en: 'We appraise property technically and financially before any deal. Send the listing code or address to arrange it.' }, action: 'appraisal' },
+    { id: 'contract', fa: 'قرارداد', en: 'Contracts', examples: ['قرارداد', 'مبایعه‌نامه', 'سند', 'تنظیم قرارداد', 'contract', 'agreement'], reply: { fa: 'بررسی و تنظیم قراردادهای ملکی با دقت حقوقی انجام می‌شود. فرم مشاوره قرارداد را باز کنید.', en: 'Property contracts are reviewed and drafted with legal care. Open the contract request form.' }, action: 'contract' },
+    { id: 'human', fa: 'ارتباط با مشاور', en: 'Talk to an advisor', examples: ['مشاور', 'آدم', 'تماس', 'زنگ بزن', 'talk to', 'call', 'human'], reply: { fa: 'مشتاقانه راهنمایی می‌کنم یا می‌توانم شما را به مشاوران ۳پایه وصل کنم. شماره تماس خود را در فرم ثبت کنید.', en: 'I can help right away or connect you with a 3PAYE advisor. Leave your phone number in the request form.' }, action: 'advice', prompt: true },
+    { id: 'about', fa: 'درباره ۳پایه', en: 'About 3PAYE', examples: ['درباره', 'معرفی', 'شما کیستید', 'about', 'who are you'], reply: { fa: '۳پایه، دفتر مهندسی و املاک در تبریز است؛ ترکیبی از تخصص فنی و شناخت بازار ملک، با همراهی یوسف زینالی و رامین نجفی.', en: '3PAYE is an engineering and real estate office in Tabriz — technical expertise and market knowledge, with Yousef Zeynali and Ramin Najafi.' }, action: 'advice' },
+    { id: 'followups', fa: 'پیگیری‌های امروز', en: 'Today’s follow-ups', examples: ['پیگیری', 'امروز', 'یادآوری', 'follow up', 'today'], reply: { fa: 'درخواست‌های باز و موعددار را بررسی می‌کنم.', en: 'Checking open and due inquiries.' }, action: 'lead', staff: true },
+    { id: 'report', fa: 'گزارش عملکرد', en: 'Performance report', examples: ['گزارش', 'آمار', 'عملکرد', 'report', 'summary'], reply: { fa: 'گزارش عملکرد را آماده می‌کنم.', en: 'Preparing the performance report.' }, action: 'report', staff: true },
+  ],
+  manager_queries: [
+    { id: 'summary', fa: 'خلاصه عملکرد', en: 'Summary report', examples: ['گزارش', 'خلاصه', 'آمار', 'report', 'summary', 'overview'] },
+    { id: 'team', fa: 'عملکرد تیم', en: 'Team performance', examples: ['تیم', 'همکاران', 'team', 'advisors'] },
+    { id: 'pipeline', fa: 'وضعیت درخواست‌ها', en: 'Inquiry pipeline', examples: ['درخواست', 'لید', 'pipeline', 'leads', 'funnel'] },
+    { id: 'finance', fa: 'عملکرد مالی', en: 'Financials', examples: ['مالی', 'فروش', 'درآمد', 'finance', 'revenue', 'sales'] },
+  ],
+  scenes: [
+    { id: 'tabriz', fa: 'تبریز', en: 'Tabriz', photo: '/images/tabriz.webp' },
+    { id: 'balloon', fa: 'آسمان تبریز', en: 'Tabriz sky', photo: '/images/balloon.webp' },
+    { id: 'complex', fa: 'مجتمع مسکونی', en: 'Residential complex', photo: '/images/complex.webp' },
+    { id: 'courtyard', fa: 'حیاط سنتی', en: 'Courtyard home', photo: '/images/courtyard.webp' },
+  ],
+}
+
+export const demoEstates = [
+  { id: 1, title: 'ویلای دوبلکس با حیاط در ائل‌گلی', title_en: 'Duplex villa with garden in El-Goli', about: 'ویلای دوبلکس نوساز با حیاط سبز، نورگیری عالی و متریال درجه یک؛ فاصله چند دقیقه‌ای تا دریاچه ائل‌گلی.', about_en: 'A brand-new duplex villa with a green garden, excellent light and premium finishes, minutes from El-Goli lake.', deal: 'buy', kind: 'villa', district: 'elgoli', region: 'r2', locality: '', area: 280, rooms: 4, floor: 0, year: 1403, price: 42000000000, monthly: 0, features: ['parking', 'garden', 'pool', 'security'], photos: ['/images/villa.webp'], featured: true, is_sample: true, created_at: '2026-11-02T09:00:00.000Z' },
+  { id: 2, title: 'آپارتمان مدرن در ولیعصر', title_en: 'Modern apartment in Valiasr', about: 'آپارتمان ۱۲۰ متری سه خوابه با طراحی مدرن، آسانسور و پارکینگ در یکی از بهترین خیابان‌های ولیعصر.', about_en: 'A 120 m² three-bedroom apartment with modern design, lift and parking on one of Valiasr’s best streets.', deal: 'buy', kind: 'apartment', district: 'valiasr', region: 'r1', locality: '', area: 120, rooms: 3, floor: 4, year: 1401, price: 18500000000, monthly: 0, features: ['elevator', 'parking', 'storage', 'balcony'], photos: ['/images/residence.webp'], featured: true, is_sample: true, created_at: '2026-11-05T09:00:00.000Z' },
+  { id: 3, title: 'پنت‌هوس رو به شهر در باغمیشه', title_en: 'City-view penthouse in Baghmishe', about: 'پنت‌هوس دو خوابه با تراس بزرگ و چشم‌انداز کامل شهر؛ آشپزخانه مدرن و سقف بلند.', about_en: 'A two-bedroom penthouse with a large terrace and full city views, modern kitchen and high ceilings.', deal: 'buy', kind: 'apartment', district: 'baghmishe', region: 'r5', locality: '', area: 165, rooms: 2, floor: 9, year: 1402, price: 26000000000, monthly: 0, features: ['elevator', 'parking', 'balcony', 'security'], photos: ['/images/penthouse.webp'], featured: false, is_sample: true, created_at: '2026-11-08T09:00:00.000Z' },
+  { id: 4, title: 'آپارتمان در مجتمع مسکونی رشدیا', title_en: 'Apartment in Roshdiyeh complex', about: 'واحد خوش‌نقشه در مجتمعی امن و آرام با امکانات مشترک، مناسب خانواده‌های جوان.', about_en: 'A well-planned unit in a quiet, secure complex with shared amenities — ideal for young families.', deal: 'buy', kind: 'apartment', district: 'roshdiyeh', region: 'r5', locality: '', area: 95, rooms: 2, floor: 2, year: 1400, price: 12500000000, monthly: 0, features: ['elevator', 'parking', 'storage'], photos: ['/images/complex.webp'], featured: false, is_sample: true, created_at: '2026-11-10T09:00:00.000Z' },
+  { id: 5, title: 'خانه حیاط‌دار بازسازی‌شده در ششگلان', title_en: 'Renovated courtyard house in Sheshgelan', about: 'خانه ویلایی بازسازی‌شده با حیاط دنج در بافت سنتی ششگلان؛ ترکیب اصالت و راحتی مدرن.', about_en: 'A renovated house with a cosy courtyard in Sheshgelan’s historic fabric — original character, modern comfort.', deal: 'rent', kind: 'villa', district: 'sheshgelan', region: 'r10', locality: '', area: 200, rooms: 3, floor: 0, year: 1395, price: 2500000000, monthly: 120000000, features: ['garden', 'renovation', 'parking'], photos: ['/images/courtyard.webp'], featured: true, is_sample: true, created_at: '2026-11-12T09:00:00.000Z' },
+  { id: 6, title: 'آپارتمان مبله نزدیک احمدآباد', title_en: 'Furnished apartment near Ahmadiyeh', about: 'واحد مبله آماده سکونت با چیدمان شیک، نزدیک مراکز خرید و دسترسی عالی به خیابان اصلی.', about_en: 'A move-in-ready furnished unit with stylish decor, near shopping and main roads.', deal: 'rent', kind: 'apartment', district: 'ahmadi', region: '', locality: '', area: 85, rooms: 2, floor: 3, year: 1399, price: 1800000000, monthly: 95000000, features: ['elevator', 'parking', 'furnished'], photos: ['/images/interior.webp'], featured: false, is_sample: true, created_at: '2026-11-14T09:00:00.000Z' },
+  { id: 7, title: 'آپارتمان خوش‌نقشه در منظریه', title_en: 'Well-planned apartment in Manzariyeh', about: 'آشپزخانه جزیره‌ای، نورگیری جنوبی و نقشه‌ای کم‌نظیر؛ مناسب سکونت یا سرمایه‌گذاری.', about_en: 'Island kitchen, south-facing light and a rare layout — great for living or investment.', deal: 'buy', kind: 'apartment', district: 'manzariyeh', region: 'r3', locality: '', area: 110, rooms: 3, floor: 5, year: 1402, price: 16800000000, monthly: 0, features: ['elevator', 'parking', 'storage', 'balcony'], photos: ['/images/kitchen.webp'], featured: false, is_sample: true, created_at: '2026-11-16T09:00:00.000Z' },
+  { id: 8, title: 'دفتر اداری مدرن در مرکز شهر', title_en: 'Modern office in the city centre', about: 'فضای اداری باز با پارتیشن‌بندی منعطف، مناسب شرکت‌های کوچک و استارتاپ‌ها؛ دسترسی عالی به حمل‌ونقل عمومی.', about_en: 'Open-plan office space with flexible partitions for small teams and startups, well connected to public transport.', deal: 'rent', kind: 'office', district: 'novbar', region: '', locality: '', area: 140, rooms: 0, floor: 6, year: 1398, price: 3500000000, monthly: 210000000, features: ['elevator', 'parking', 'security'], photos: ['/images/office.webp'], featured: false, is_sample: true, created_at: '2026-11-18T09:00:00.000Z' },
+  { id: 9, title: 'آپارتمان نورگیر در نوبار', title_en: 'Bright apartment in Novbar', about: 'واحد دو خوابه نورگیر با بالکن دلباز و آرامش کامل؛ نوساز و آماده تحویل.', about_en: 'A bright two-bedroom unit with an open balcony and total quiet — brand new and ready to hand over.', deal: 'buy', kind: 'apartment', district: 'novbar', region: '', locality: '', area: 88, rooms: 2, floor: 1, year: 1403, price: 9800000000, monthly: 0, features: ['elevator', 'parking', 'balcony'], photos: ['/images/light.webp'], featured: false, is_sample: true, created_at: '2026-11-20T09:00:00.000Z' },
+]
