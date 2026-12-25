@@ -1,0 +1,14 @@
+.app-identity,.platform-switch button,.install-steps li,.install-transfer,.install-confirm{display:flex;align-items:center;gap:14px}
+.app-identity img{border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 10px #14284b0d;flex-shrink:0}
+.app-identity p,.install-transfer p{font-size:13px;color:var(--muted);line-height:1.8}
+.platform-switch button{justify-content:center;gap:6px;min-height:42px;white-space:nowrap}
+.platform-switch button[aria-pressed=true]{background:var(--navy);color:white}
+.install-confirm{color:#157759;justify-content:center}
+.install-steps{display:grid;gap:14px;line-height:1.85}
+.install-steps li>svg{width:36px;height:36px;padding:8px;border-radius:10px;background:#fff7e6;color:#946014;stroke-width:1.9}
+.install-steps b{font-family:'Manrope Variable',sans-serif;font-size:.95em}
+.install-transfer{background:var(--soft);border-radius:14px;padding:14px}
+.install-transfer>div{min-width:0}
+.install-transfer>svg{border-radius:9px;border:3px solid white}
+.install-transfer button.text-link{margin-top:5px;font-weight:650}
+@media(max-width:500px){.app-identity,.install-steps li{gap:11px}.app-identity img{width:58px;height:58px}.app-identity p,.install-transfer p{font-size:12px}.platform-switch button{padding-inline:3px;font-size:12px;gap:4px}.install-transfer{padding:11px}.install-transfer>svg{width:79px;height:79px}}

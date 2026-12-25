@@ -1,0 +1,19 @@
+۱۱ فایلی که در آپلود روی گیت‌هاب جا افتاده‌اند
+============================================
+
+راه ۱ (توصیه‌شده) — با git:
+    git clone https://github.com/3paye-eng/3paye.git
+    cd 3paye
+    # محتویات این زیپ را روی همان پوشه کپی/استخراج کنید (src/ و سه فایل نقطه‌دار)
+    git add -A
+    git commit -m "Add missing entry point, styles and dotfiles"
+    git push
+
+راه ۲ — از طریق وب گیت‌هاب:
+    - src/main.tsx و پوشهٔ src/styles/  →  Add file → Upload files
+      (اول با Create new file مسیر src/styles/panels.css را بسازید تا پوشه ایجاد شود)
+    - .env.example ، .gitignore ، .vercelignore  →  Add file → Create new file
+      (نام فایل را با نقطه شروع کنید؛ آپلود کشیدن‌ورهاکردن فایل‌های نقطه‌دار را رد می‌کند)
+
+بعد از افزودن، این را تست کنید:
+    npm install --ignore-scripts && npm run build

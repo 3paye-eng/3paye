@@ -1,0 +1,37 @@
+.finder .intake-shortcuts,.intake-shortcuts button,.private-caption,.reference-tag,.record-bar,.ref-search,.pending-file{display:flex;align-items:center}
+.finder .intake-shortcuts{gap:15px;position:absolute;inset-inline-end:0;top:0;height:38px}
+.intake-shortcuts button{color:white;font-weight:650;font-size:14px;gap:7px;min-height:36px;white-space:nowrap;border-radius:9px}
+.intake-shortcuts button:last-child{background:#102747a6;border:1px solid #ffffff63;padding-inline:11px}
+.intake-shortcuts button:last-child:hover{background:#1d3c65;border-color:#ffedc6}
+.intake-shortcuts button:first-child{border:1px solid #edc470c9;background:#0a2343a8;color:#ffda90;border-radius:9px;padding-inline:12px}
+.intake-shortcuts button:hover{color:#fff1c4}.intake-shortcuts button:first-child:hover{background:#173351;color:#ffdf95}
+.contact-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.contact-inputs input[aria-invalid=true],.dialog .field input[aria-invalid=true]{border-color:#c56f62}
+.private-caption{font-weight:450;color:var(--muted);font-size:12px;gap:6px;line-height:1.85}.private-caption svg{color:#97732b}
+.intake-summary{padding:13px 16px;background:#f1f5fb;border-radius:12px;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+.intake-summary b{font-size:14px}.intake-summary p{color:#405675}.intake-summary .text-link.small{align-self:center}
+.intake-dialog .buyer-steps button{flex-direction:row}.intake-dialog .buyer-actions .primary{margin-inline-start:auto}
+.intake-dialog .buyer-pane{gap:15px}.intake-dialog .intake-context{color:var(--muted);font-size:13px}
+.buyer-dialog form>.error-line{margin:6px 14px 10px;flex:none;padding:9px 12px;max-height:25dvh;overflow:auto}
+.budget-pair{background:#f3f6fa;padding:13px;border-radius:12px}
+.intake-dialog .budget-pair input,.budget-pair input{direction:ltr;text-align:start}
+.reference-tag{gap:6px;position:relative;z-index:2;line-height:1.65;font-size:13px;font-weight:650;color:#234b7a;white-space:nowrap;padding:5px 10px;background:#edf3fa;border:1px solid #dde7f3;border-radius:8px;justify-content:center;max-width:100%}
+.reference-tag:hover{background:#fff8e6;color:#865d0c;border-color:#e7cb90}
+.reference-tag bdi{font-size:1.07em;letter-spacing:.025em}.record-bar{gap:10px 16px;flex-wrap:wrap;justify-content:flex-start}
+.record-bar .text-link.small{align-self:center}.record-bar .text-link:first-of-type,.record-bar>.text-link:nth-child(2){margin-inline-start:auto}
+.card-body .place-line{flex-wrap:wrap;gap:6px}.card-body .place-line .reference-tag{margin-inline-start:auto;font-size:11px;padding:3px 6px;gap:4px}.place-line .reference-tag svg{color:inherit;width:12px}
+.place-line .reference-tag~span{margin-inline-start:0}.receipt .record-bar{justify-content:center;gap:7px}
+.ref-search{gap:10px}.ref-search input{min-width:0}.ref-search .btn{flex:none}
+.revision-log details{border-inline-start:2px solid #dce4ef;padding-inline-start:15px;padding-bottom:12px;overflow-wrap:anywhere}
+.revision-log details[open]{border-color:#d7ad57}.revision-log summary>span{flex:1}.revision-log summary small{color:var(--muted);display:block;font-weight:400;margin-top:3px}.revision-log summary>svg:first-child{color:#bc892a}.revision-log .hint{margin-top:8px}
+.diff-table{background:#f6f8fb;padding:6px 14px;border-radius:12px;font-size:13px}.diff-table>div{display:grid;grid-template-columns:31% minmax(0,1fr);gap:10px;padding:7px 0}.diff-table>div+div{border-top:1px solid #e0e7f0}.diff-table del{display:block;color:#955747;text-decoration:line-through}.diff-table b{font-weight:550;color:#1e6656;white-space:pre-line}
+.channel-caption{font-size:14px;color:#203e62;background:#f3f6fa;padding:14px 17px;border-radius:10px;white-space:pre-line;line-height:1.95;overflow-wrap:anywhere;direction:rtl;text-align:right;font-family:'Vazirmatn Variable',Tahoma,sans-serif}
+.crm-area .crm-tabs{flex-wrap:wrap;gap:6px}.crm-area .crm-tabs button{padding:11px 14px;gap:8px}
+.pending-file{flex-wrap:wrap;gap:12px;padding:12px;border:1px dashed #ddc28a;border-radius:10px}.pending-file .btn{margin-inline-start:auto;min-height:36px;padding:7px 12px}
+@media(min-width:761px) and (max-width:900px){.finder .intake-shortcuts button:last-child{padding-inline:6px}.finder .intake-shortcuts button:first-child svg{display:none}}
+@media(min-width:761px) and (max-width:810px){.finder .intake-shortcuts{gap:6px}.finder .intake-shortcuts button:first-child{padding-inline:6px}}
+@media(min-width:761px) and (max-width:1160px){.finder .deal-tabs{gap:16px}.finder .intake-shortcuts{gap:10px}.finder .intake-shortcuts button{font-size:13px}.intake-shortcuts button:first-child{padding-inline:9px}.intake-shortcuts button:last-child svg{display:none}}
+@media(min-width:761px) and (max-width:858px){.finder .deal-tabs{gap:11px}.finder .deal-tabs button{font-size:15px}.finder .intake-shortcuts button{font-size:12px}}
+@media(max-width:760px){.finder .intake-shortcuts{position:static;justify-content:center;margin-top:15px;gap:20px}.intake-shortcuts button{font-size:13px}.intake-shortcuts button:first-child{padding-inline:15px}.crm-area .crm-tabs button{font-size:12px;padding:9px 10px;gap:6px}.crm-area .crm-tabs svg{width:16px}}
+@media(max-width:680px){.contact-inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact-inputs .field:last-child{grid-column:1/-1}.budget-pair{padding:10px 9px}.budget-pair .field{font-size:12px}.intake-dialog .buyer-steps button{gap:6px;min-height:47px}.intake-dialog .buyer-steps{padding-inline:10px}.intake-dialog .buyer-pane{gap:13px}.record-bar{gap:9px}.reference-tag{font-size:12px}.intake-summary .spread{flex-wrap:wrap;gap:8px}.diff-table{font-size:12px;padding-inline:10px}.revision-log details{padding-inline-start:10px}.intake-dialog .buyer-actions .text-link{font-size:12px}.channel-caption{padding:11px 13px;font-size:13px}}
+@media(max-width:360px){.contact-inputs{grid-template-columns:minmax(0,1fr)}.intake-dialog .budget-pair{grid-template-columns:minmax(0,1fr)}.intake-shortcuts button{font-size:12px}.record-bar .text-link.small{margin-inline-start:0}.crm-area .crm-tabs button{font-size:11.5px;padding:8px}}
