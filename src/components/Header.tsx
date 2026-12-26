@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, Download, Globe2, Heart, LayoutDashboard, Menu, UserRound, X } from 'lucide-react'
+import { ChevronDown, Download, Globe2, Heart, LayoutDashboard, Menu, ShieldCheck, UserRound, X } from 'lucide-react'
 import { useOffice } from '../contexts/office-context'
 import { useAuth } from '../contexts/auth-context'
 import { useInstall } from '../lib/install'
@@ -48,6 +48,7 @@ export default function Header(){
         {state!=='installed'&&<button className="install-entry" onClick={()=>act(install)} disabled={state==='prompting'} aria-label={installTitle} title={installTitle}>
           {state==='prompting'?<Spin/>:<Download size={18} strokeWidth={1.9}/>}<span>{t('نصب','Install')}<span className="install-suffix">{t(' اپلیکیشن',' app')}</span></span>
         </button>}
+        <button className="manager-btn" title={t('ورود مدیر','Manager login')} aria-label={t('ورود مدیر','Manager login')} onClick={()=>act(()=>open({view:'auth',managerLogin:true}))}><ShieldCheck size={17} strokeWidth={1.9}/><span>{t('مدیر','Manager')}</span></button>
         <button className="login-btn" title={t('حساب کاربری','Account')} aria-label={session?t('حساب کاربری','Account'):t('ورود و ثبت‌نام','Sign in or sign up')} onClick={showAccount}>
           <UserRound size={20} strokeWidth={1.75}/><span>{session?t('حساب من','Account'):<>{t('ورود','Sign in')}<i/>{t('ثبت‌نام','Sign up')}</>}</span>
         </button>

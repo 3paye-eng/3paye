@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { KeyRound, ShieldCheck } from 'lucide-react'
 import { useOffice } from '../contexts/office-context'
 import supabase from '../lib/supabase'
+import { demoMode } from '../lib/googleAuth'
 import { ascii } from '../lib/types'
 import { ErrorLine, Spin } from './Common'
 
@@ -51,10 +52,11 @@ export default function AccountSecurity(){
   }
   if(required||enrol||removing)return <form onSubmit={verify} className="form-stack two-step">
     <h3><KeyRound size={18}/>{removing?t('غیرفعال‌سازی تأیید دومرحله‌ای','Disable two-step verification'):t('تأیید دومرحله‌ای','Two-step verification')}</h3>
+    {required&&!enrol&&!removing&&<button className="btn pale" type="button" disabled={busy} onClick={()=>void begin()}>{busy?<Spin/>:t('تأیید دومرحله‌ای را فعال کنید','Enable two-step verification')}</button>}
     {enrol&&<><p className="muted">{t('در برنامه رمزساز، کد زیر را اسکن کنید. دسترسی به رمزساز را حفظ کنید و این تصویر را با دیگران به اشتراک نگذارید.','Scan the QR code in your authenticator app. Keep the app accessible and never share this image.')}</p><img width="200" height="200" src={enrol.qr} alt={t('کد راه‌اندازی رمزساز','Authenticator setup QR code')}/></>}
     {enrol&&<details><summary>{t('نمی‌توانید اسکن کنید؟ نمایش کلید ورود دستی','Can’t scan? Show manual setup key')}</summary><p className="hint">{t('این کلید را فقط در برنامه رمزساز شخصی خود وارد کنید.','Enter this key only in your own authenticator app.')}<bdi className="block select-all break-all text-center" dir="ltr">{enrol.secret}</bdi></p></details>}
     <label className="field">{t('کد شش رقمی برنامه رمزساز','Six-digit authenticator code')}<input dir="ltr" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" value={code} onChange={e=>type(ascii(e.target.value).replace(/\D/g,'').slice(0,6))}/></label>
     <ErrorLine text={error}/><div className="form-actions"><button className="btn primary grow" disabled={busy} type="submit">{busy?<Spin/>:removing?t('تأیید و غیرفعال کردن','Confirm removal'):t('تأیید کد','Verify code')}</button>{!required&&<button className="btn pale" disabled={busy} type="button" onClick={()=>void cancel()}>{t('انصراف','Cancel')}</button>}</div>
   </form>
-  return <div className="security-setting"><ShieldCheck size={20}/><div><strong>{t('تأیید دومرحله‌ای','Two-step verification')}</strong><small>{staff?t('فعال و الزامی است. پس از ۱۵ دقیقه بی‌فعالیتی از پنل خارج می‌شوید.','Enabled and required. You will be signed out after 15 idle minutes.'):enabled?t('فعال است','Enabled'):t('برای حفاظت از حساب، رمزساز را فعال کنید.','Protect your account with an authenticator.')}</small></div>{!staff&&<button disabled={busy} className="text-link small" onClick={()=>enabled?confirmRemoval(true):void begin()}>{busy?<Spin/>:enabled?t('غیرفعال کردن','Disable'):t('فعال‌سازی','Enable')}</button>}<ErrorLine text={error}/></div>
+  return <div className="security-setting"><ShieldCheck size={20}/><div><strong>{t('تأیید دومرحله‌ای','Two-step verification')}</strong><small>{demoMode?t('در این بیلد دمو غیرفعاله است؛ در استقرار واقعی، مدیران و مشاوران را ملزم به تأیید دومرحله‌ای می‌کند.','Unavailable in this demo build; it enforces two-step verification for managers and advisors in production.'):staff?t('فعال و الزامی است. پس از ۱۵ دقیقه بی‌فعالیتی از پنل خارج می‌شوید.','Enabled and required. You will be signed out after 15 idle minutes.'):enabled?t('فعال است','Enabled'):t('برای حفاظت از حساب، رمزساز را فعال کنید.','Protect your account with an authenticator.')}</small></div>{!demoMode&&!staff&&<button disabled={busy} className="text-link small" onClick={()=>enabled?confirmRemoval(true):void begin()}>{busy?<Spin/>:enabled?t('غیرفعال کردن','Disable'):t('فعال‌سازی','Enable')}</button>}<ErrorLine text={error}/></div>
 }

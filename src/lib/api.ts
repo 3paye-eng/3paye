@@ -25,7 +25,9 @@ export async function officeRows<T>(path:string):Promise<T[]>{
   const rows:T[]=[]
   for(let page=0;;page++){
     const result=await api<{items:T[];more:boolean}>(path+(path.includes('?')?'&':'?')+'page='+page)
-    rows.push(...result.items)
+    const items=result?.items
+    if(!Array.isArray(items))throw new Error('unsupported')
+    rows.push(...items)
     if(!result.more)return rows
   }
 }

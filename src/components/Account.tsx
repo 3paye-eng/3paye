@@ -4,7 +4,7 @@ import { useOffice } from '../contexts/office-context'
 import { useAuth } from '../contexts/auth-context'
 import { api, friendly } from '../lib/api'
 import supabase from '../lib/supabase'
-import { signInWithGoogle } from '../lib/googleAuth'
+import { demoMode } from '../lib/googleAuth'
 import { displayCode, fmt, humanDate, label, ticketCode } from '../lib/types'
 import { Reference } from './IntakeFields'
 import { Arrow, ErrorLine, Frame, Loading, Spin } from './Common'
@@ -17,10 +17,9 @@ export function Login(){
   const [mode,choose]=useState(panel?.view==='recovery'?'reset':'login')
   const [email,mail]=useState(managing?catalog.office.email:''),[password,pass]=useState('')
   const [error,fail]=useState(''),[busy,wait]=useState(false),[message,info]=useState('')
-  const previewAuth=import.meta.env.DEV&&(!import.meta.env.VITE_SUPABASE_URL||/^https?:\/\/example\.supabase\.co\/?$/i.test(import.meta.env.VITE_SUPABASE_URL))
+  const previewAuth=demoMode
   const signup=mode==='signup', link=mode==='link', forgot=mode==='forgot', reset=mode==='reset'
   const change=(m:string)=>{choose(m);info('');fail('')}
-  const googleFail=()=>fail(t('ورود با گوگل انجام نشد. باز شدن پنجره را مجاز کنید یا با ایمیل وارد شوید.','Google sign-in did not finish. Allow pop-ups or use email.'))
   async function submit(e:FormEvent){
     e.preventDefault();fail('');info('')
     if(!reset&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))return fail(t('ایمیل معتبر وارد کنید.','Enter a valid email.'))
@@ -40,26 +39,26 @@ export function Login(){
     {accountBusy||account.role==='manager'||account.challenge?<Loading/>:<div className="form-stack">
       <strong dir="ltr" className="break-all">{session.user.email}</strong>
       <ErrorLine text={account.role==='visitor'?t('بررسی سطح دسترسی کامل نشد.','Could not verify your role.'):t('این حساب دسترسی مدیریت ندارد. با حساب تأییدشده دفتر وارد شوید.','This account has no management access. Use the verified office account.')}/>
-      <p className="hint">{t('برای اولین ورود از گوگل یا پیوند یک‌بارمصرف ایمیل دفتر استفاده کنید.','For first access, use Google or a sign-in link sent to the office inbox.')}</p>
+      <p className="hint">{demoMode?t('در این بیلد دمو ورود و ثبت‌نام با ایمیل فعال نیست.','Email sign-in and sign-up are unavailable in this demo build.'):signup?t('با ایمیل ثبت‌نام کنید؛ حساب شما پس از تأیید ایمیل فعال می‌شود.','Sign up with email; your account is activated after email confirmation.'):t('برای اولین ورود با ایمیل دفتر وارد شوید.','For first access, sign in with the office email.')}</p>
       {account.role==='visitor'&&<button className="btn pale" onClick={()=>void refreshAccount()}>{t('بررسی دوباره','Retry')}</button>}
       <button className="btn primary" disabled={busy} onClick={async()=>{wait(true);try{const {error}=await supabase.auth.signOut({scope:'local'});if(error)throw error;pass('');change('login')}catch(err){fail(friendly(err,t))}finally{wait(false)}}}><LogOut size={18}/>{t('خروج و تغییر حساب','Sign out and switch account')}</button><ErrorLine text={error}/>
     </div>}
   </Frame>
   return <Frame title={reset?t('رمز جدید','New password'):forgot?t('بازیابی رمز عبور','Reset password'):managing?t('ورود مدیر','Manager login'):panel?.staffLogin?t('ورود همکاران','Staff sign-in'):t('حساب کاربری ۳پایه','3PAYE account')}>
     <form className="form-stack" onSubmit={submit} noValidate>
-      {managing&&<div className="manager-intro"><ShieldCheck size={27}/><div><strong>{t('مدیریت مشاوران، پرونده‌ها و گزارش فروش','Team, CRM & sales reports')}</strong><p>{t('بار اول با گوگل یا پیوند یک‌بارمصرف ایمیل رسمی دفتر وارد شوید.','For first access, verify the office account with Google or an email sign-in link.')}</p></div></div>}
+      {managing&&<div className="manager-intro"><ShieldCheck size={27}/><div><strong>{t('مدیریت مشاوران، پرونده‌ها و گزارش فروش','Team, CRM & sales reports')}</strong><p>{t('ورود مدیر و مشاوران نیاز به تأیید دومرحله‌ای با برنامه رمزساز (Google Authenticator) دارد.','Manager and advisor sign-in requires two-step verification with an authenticator app (Google Authenticator).')}</p><p>{demoMode?t('در این بیلد دمو ورود غیرفعاله است.','Sign-in is disabled in this demo build.'):t('بار اول با ایمیل رسمی دفتر وارد شوید. اگر حساب هنوز ثبت نشده است، ابتدا در تب ورود/ثبت‌نام با ایمیل دفتر ثبت‌نام کنید و ایمیل تأیید را دریافت کنید، سپس دوباره از اینجا وارد شوید.','For first access, sign in with the official office email. If the account does not exist yet, create it in the sign-in/sign-up tab with the office email and confirm the email, then come back here.')}</p></div></div>}
+      {managing&&!session&&!demoMode&&!reset&&!link&&!forgot&&<button type="button" className="text-link small center-link" onClick={()=>change('signup')}>{signup?t('بازگشت به ورود مدیر','Back to manager sign-in'):t('ایجاد حساب دفتر با ایمیل (ثبت‌نام)','Create the office account with email (sign up)')}</button>}
       {!link&&!forgot&&!reset&&<>{!managing&&<div className="auth-tabs">
         <button type="button" aria-pressed={!signup} onClick={()=>change('login')}>{t('ورود','Sign in')}</button>
         <button type="button" aria-pressed={signup} onClick={()=>change('signup')}>{t('ثبت‌نام','Sign up')}</button>
         {!panel?.staffLogin&&<button className="account-manager" type="button" onClick={()=>replace({view:'auth',managerLogin:true})}><ShieldCheck size={16}/>{t('ورود مدیر','Manager login')}</button>}
-      </div>}
-      <button className="google" type="button" onClick={()=>signInWithGoogle(googleFail)}><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="#4285f4" d="M22.6 12.2c0-.8-.06-1.5-.2-2.2H12v4.26h5.94a5.1 5.1 0 0 1-2.21 3.34v2.77h3.58c2.09-1.93 3.29-4.76 3.29-8.17Z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.65l-3.58-2.78c-.98.66-2.23 1.05-3.7 1.05-2.86 0-5.28-1.94-6.15-4.55H2.16v2.85A11 11 0 0 0 12 23Z"/><path fill="#fbbc05" d="M5.85 14.07a6.61 6.61 0 0 1 0-4.14V7.08H2.16a11 11 0 0 0 0 9.84Z"/><path fill="#ea4335" d="M12 5.38c1.61 0 3.05.55 4.18 1.64l3.14-3.14A10.56 10.56 0 0 0 12 1a11 11 0 0 0-9.84 6.08l3.69 2.85C6.72 7.32 9.14 5.38 12 5.38Z"/></svg>{t('ادامه با گوگل','Continue with Google')}</button>
-      <div className="or">{t('یا با ایمیل','or with email')}</div></>}
+      </div>}</>}
       {!reset&&<label className="field">{t('ایمیل','Email')}<input type="email" value={email} onChange={e=>mail(e.target.value)} dir="ltr" autoComplete="email" required/></label>}
       {!forgot&&!link&&<label className="field">{t('رمز عبور','Password')}<input type="password" required autoComplete={signup||reset?'new-password':'current-password'} dir="ltr" maxLength={128} value={password} onChange={e=>pass(e.target.value)}/>{(signup||reset)&&<small>{t('حداقل ۱۲ نویسه؛ از یک رمز منحصربه‌فرد استفاده کنید.','Use a unique password with at least 12 characters.')}</small>}</label>}
       {mode==='login'&&<button type="button" className="text-link small" onClick={()=>change('forgot')}>{t('رمز عبور را فراموش کرده‌ام','Forgot password?')}</button>}
+      {demoMode&&<p className="hint">{managing?t('در این بیلد دمو، ورود مدیر و مشاوران فعال نیست — این بخش فقط در استقرار واقعی کار می‌کند.','Manager and advisor sign-in is unavailable in this demo build — it runs only in a real deployment.'):t('در این بیلد دمو، ورود به حساب و ارسال ایمیل فعال نیست. برای فهرست عمومی، بدون ورود ادامه دهید.','Demo build: sign-in and email are unavailable. Continue without signing in.')}</p>}
       <ErrorLine text={error}/>{message&&<p className="hint">{message}</p>}
-      <button className="btn primary" disabled={busy} type="submit">{busy?<Spin/>:link?t('ارسال پیوند ورود','Email sign-in link'):reset?t('ثبت رمز عبور','Set password'):forgot?t('ارسال پیوند بازیابی','Send reset link'):signup?t('ایجاد حساب','Create account'):managing?t('ورود به پنل مدیریت','Enter management workspace'):t('ورود به حساب','Sign in')}<Arrow/></button>
+      <button className="btn primary" disabled={busy||demoMode} type="submit">{busy?<Spin/>:link?t('ارسال پیوند ورود','Email sign-in link'):reset?t('ثبت رمز عبور','Set password'):forgot?t('ارسال پیوند بازیابی','Send reset link'):signup?t('ایجاد حساب','Create account'):managing?t('ورود به پنل مدیریت','Enter management workspace'):t('ورود به حساب','Sign in')}<Arrow/></button>
       {forgot||link?<button type="button" className="text-link" onClick={()=>change('login')}>{t('بازگشت به ورود','Back to sign in')}</button>:!reset&&<small className="auth-note"><ShieldCheck size={17}/>{panel?.staffLogin?t('برای ثبت و پیگیری خریداران ملک در CRM، دسترسی مشاور یا مدیر لازم است.','The buyer CRM is available to approved advisors and managers.'):t('دسترسی مدیر و مشاوران پس از ورود بررسی می‌شود.','Staff access is checked after sign-in.')}</small>}
       {mode==='login'&&(managing||panel?.staffLogin?<button type="button" className="text-link small center-link" onClick={()=>change('link')}>{t('ورود با پیوند یک‌بارمصرف ایمیل','Sign in with an email link')}</button>:<button type="button" className="text-link small center-link" onClick={()=>replace({view:'account'})}>{t('پیگیری درخواست‌های مهمان','Track guest requests')}</button>)}
     </form>

@@ -8,9 +8,6 @@ import { EstatePanel, Properties, SavedPanel } from './components/Properties'
 import { About, ContactPanel, Footer, Privacy, ServicePanel, Services } from './components/Company'
 import Assistant from './components/Assistant'
 import { Frame, Loading } from './components/Common'
-import { handleGoogleRedirect } from './lib/googleAuth'
-
-void handleGoogleRedirect()
 const Login=lazy(()=>import('./components/Account').then(m=>({default:m.Login})))
 const Profile=lazy(()=>import('./components/Account').then(m=>({default:m.Profile})))
 const InstallPanel=lazy(()=>import('./components/InstallPanel'))

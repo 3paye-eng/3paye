@@ -81,6 +81,7 @@ export function OfficeProvider({children}:{children:ReactNode}) {
   })
   const fetchAccount=()=>{
     const version=++userRef.current
+    checking(true)
     return api<Account>('account').then(a=>{
       if(userRef.current!==version)return
       setAccount(a)
@@ -105,7 +106,12 @@ export function OfficeProvider({children}:{children:ReactNode}) {
     return Promise.all([officeRows<Lead>('leads'),officeRows<Estate>('estates?scope=team'),manager?officeRows<Member>('team'):Promise.resolve([]),officeRows<Publication>('publications')]).then(([l,s,m,p])=>{
       if(version===teamVersion.current){setLeads(l);setStock(s);setTeam(m);setPublications(p);teamFail('')}
     }).catch(err=>{
-      if(version===teamVersion.current){teamFail(friendly(err,t));if((err as Error).message==='403'||(err as Error).message==='401')void refreshAccount()}
+      if(version===teamVersion.current){
+        const code=(err as Error).message
+        if(code==='unsupported'||code==='404')teamFail(t('این نسخه (استقرار استاتیک) بخش مدیریت (مشاوران، درخواست‌ها، گزارش فروش و انتشار) را پشتیبانی نمی‌کند؛ برای این بخش به بک‌اند کامل (پایگاه دادهٔ واقعی) نیاز است.','This static deployment cannot serve the management section (advisors, inquiries, sales reports and media studio). Full management requires a database-backed backend.'))
+        else teamFail(friendly(err,t))
+        if(code==='403'||code==='401')void refreshAccount()
+      }
     }).finally(()=>{if(version===teamVersion.current)teamLoading(false)})
   }
   const refreshTeam=(silent=false)=>{
